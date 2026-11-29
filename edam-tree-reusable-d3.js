@@ -123,14 +123,18 @@ var interactive_tree = function() {
                 });
 
             reset = function(){
-                var shift;
-                if(vis.select("g.node").node())
-                    shift=vis.select("g.node").node().getBoundingClientRect().width;
-                else
-                    shift=margin.left;
-                var t = d3.zoomIdentity.translate(shift,$(target_selector).height()/2).scale(1);
-                svg.call(zoom.transform, t);
-            };
+    var shift = vis.select("g.node").node()
+        ? vis.select("g.node").node().getBoundingClientRect().width
+        : margin.left;
+    var height = svg.node().getBoundingClientRect().height;
+
+    // let the reset transform through, then restore the clamp
+    var oldExtent = zoom.translateExtent();
+    zoom.translateExtent([[-Infinity, -Infinity], [Infinity, Infinity]]);
+    svg.call(zoom.transform, d3.zoomIdentity.translate(shift, height / 2).scale(1));
+    zoom.translateExtent(oldExtent);
+};
+            
 
             manualZoom = function(type){
                 if(type=='in'){
