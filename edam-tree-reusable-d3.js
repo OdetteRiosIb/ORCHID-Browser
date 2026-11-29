@@ -1,3 +1,4 @@
+@@ -1,1036 +1,1036 @@
 import * as d3 from 'd3'
 import './utils.js';
 import { jsonTreeFromURL } from "edam2json-js";
@@ -762,7 +763,7 @@ var interactive_tree = function() {
         manualZoom(type);
         return cmd;
     };
-    
+
      /**
      *
      * @param {Object[]} elements - the identifiers that should be visible after the call of this method
@@ -892,7 +893,7 @@ var interactive_tree = function() {
             });
     }
 
-    
+
     /**
      * Accessor to the url where the json formatted tree can be found
      * @param {string} value - a valid url
