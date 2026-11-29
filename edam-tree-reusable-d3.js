@@ -1,4 +1,3 @@
-@@ -1,1036 +1,1036 @@
 import * as d3 from 'd3'
 import './utils.js';
 import { jsonTreeFromURL } from "edam2json-js";
