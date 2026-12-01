@@ -48,7 +48,7 @@ function buildHierarchyFromRegistry(registry) {
     const rootIds = Object.keys(registry).filter(id => registry[id].meta.superclasses.length === 0);
     const rootChildren = rootIds.map(id => buildNode(id)).filter(Boolean);
 
-    return { id: '__root__', text: 'mCODE-ORCHID', meta: {}, children: rootChildren };
+    return { id: '__root__', text: 'ORCHID', meta: {}, children: rootChildren };
 }
 
 function wrapBubbleLabel(text, maxLen = 15) {
